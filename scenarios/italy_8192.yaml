@@ -1,0 +1,12 @@
+out: scenarios/output/italy_8192.scn
+bbox: -0.6372,33.4586,25.3345,50.346
+template: templates/snow8192.scn
+diagonal: true
+min-population: 3000
+subplaces: all
+density: 0.7
+population-shift: 4
+meters-per-level: 50
+roads: major
+clean-roads: 5
+name: name

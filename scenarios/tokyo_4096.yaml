@@ -1,0 +1,10 @@
+out: tokyo4096.scn
+bbox: 137.7477,34.4342,140.9293,37.014
+template: templates/snow4096.scn
+min-population: 1500
+subplaces: all
+meters-per-level: 30
+roads: main
+diagonal: true
+clean-roads: 18
+name: "name:en"

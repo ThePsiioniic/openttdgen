@@ -1,0 +1,10 @@
+out: northwestengland.scn
+bbox: -5.2067,52.755,-0.9671,55.2225
+template: templates/empty4096.scn
+min-population: 1500
+subplaces: all
+meters-per-level: 30
+roads: main
+diagonal: true
+clean-roads: 18
+name: "name:en"

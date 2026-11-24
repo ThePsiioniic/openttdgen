@@ -1,0 +1,15 @@
+out: scenarios/output/huadong_8192_v0.scn
+bbox: 110.37,23.8,125.97,37.45
+template: templates/snow8192.scn
+min-population: 7000
+subplaces: all
+erosion: 1
+meters-per-level: 50
+roads: main
+diagonal: true
+clean-roads: 20
+name: "name:en"
+latinize: true
+no-canals: true
+named-waterways: true
+no-town-waterways: true

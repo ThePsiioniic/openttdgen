@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>openttdgen</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="main">
+  <div id="map"></div>
+  <section id="job" hidden>
+    <header>
+      <span id="job-status" role="status"></span>
+      <button id="cancel" type="button" hidden>Cancel</button>
+      <button id="hide-log" type="button" title="Hide the log">Hide</button>
+    </header>
+    <pre id="log"><span id="log-lines"></span><span id="log-partial"></span></pre>
+  </section>
+</main>
+<aside id="panel" inert>
+  <h1>openttdgen</h1>
+
+  <label for="scenario">Scenario</label>
+  <select id="scenario"><option value="">New scenario</option></select>
+  <label for="name">File name</label>
+  <input id="name" placeholder="for example zurich_4096" spellcheck="false" autocomplete="off">
+  <label for="out">Output</label>
+  <input id="out" placeholder="scenarios/output/NAME.scn" spellcheck="false" autocomplete="off">
+
+  <h2>Region</h2>
+  <label for="bbox">Bounding box</label>
+  <input id="bbox" placeholder="min_lon,min_lat,max_lon,max_lat" spellcheck="false" autocomplete="off">
+  <div class="buttons">
+    <button id="draw" type="button">Draw box</button>
+    <button id="fit" type="button" disabled>Fit to square</button>
+  </div>
+
+  <label for="template">Template</label>
+  <select id="template"></select>
+
+  <label class="check"><input id="diagonal" type="checkbox"> Diagonal, north up</label>
+
+  <dl id="readout"></dl>
+  <p id="error" role="alert"></p>
+
+  <h2>Options</h2>
+  <div id="common" class="options"></div>
+  <details>
+    <summary>More options</summary>
+    <div id="more" class="options"></div>
+  </details>
+  <label for="extra">Other keys</label>
+  <textarea id="extra" rows="2" placeholder="key: value, one per line" spellcheck="false"></textarea>
+
+  <div class="buttons actions">
+    <button id="save" type="button">Save</button>
+    <button id="generate" type="button" class="primary"
+            title="Save the scenario, then run generate.py on it">Save and generate</button>
+  </div>
+  <p id="status" role="status"></p>
+  <pre id="yaml" hidden></pre>
+</aside>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+out: hungary8192_v0.1.scn
+bbox: 15.6105,44.4185,23.7375,50.0336
+template: templates/empty8192.scn
+min-population: 4000
+subplaces: all
+meters-per-level: 50
+roads: main
+diagonal: true
+clean-roads: 20
+name: "name:en"

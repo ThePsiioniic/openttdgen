@@ -1,0 +1,10 @@
+out: scenarios/output/switzerland_16384_v0.2.scn
+bbox: 4.39,44.04,11.61,48.99
+template: templates/snow16384.scn
+min-population: 2000
+subplaces: all
+meters-per-level: 50
+roads: main
+diagonal: true
+clean-roads: 20
+name: "name:de"

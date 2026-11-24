@@ -1,0 +1,10 @@
+out: scenarios/output/vancouver_seattle8192_v0.scn
+bbox: -125.6834,46.6634,-119.8175,50.4021
+template: templates/empty8192.scn
+min-population: 4000
+subplaces: all
+meters-per-level: 30
+roads: main
+diagonal: true
+clean-roads: 20
+name: "name:en"

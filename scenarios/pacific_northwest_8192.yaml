@@ -1,0 +1,10 @@
+out: scenarios/output/pacific_northwest_8192_v0.scn
+bbox: -127.3987,43.7311,-116.2767,50.9911
+template: templates/snow8192.scn
+min-population: 1000
+subplaces: all
+meters-per-level: 50
+roads: main
+diagonal: true
+clean-roads: 20
+name: "name:en"

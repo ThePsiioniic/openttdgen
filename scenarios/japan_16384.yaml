@@ -1,0 +1,13 @@
+out: scenarios/output/japan_16384_v0.scn
+bbox: 123.11,22.78,157.21,48.72
+template: templates/snow16384.scn
+min-population: 5000
+subplaces: all
+meters-per-level: 30
+roads: main
+diagonal: true
+clean-roads: 20
+name: "name:en"
+no-canals: true
+named-waterways: true
+no-town-waterways: true

@@ -1,0 +1,10 @@
+out: southgermany8192.scn
+bbox: 6.0,45.63,14.42,50.99
+template: templates/empty8192.scn
+min-population: 1500
+subplaces: all
+meters-per-level: 50
+roads: main
+diagonal: true
+clean-roads: 18
+name: "name:de"

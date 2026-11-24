@@ -1,0 +1,50 @@
+# --- Python ----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+.venv-build/
+venv/
+
+# --- compiled build, see tools/build_exe.py ---------------------------------
+build/
+dist/
+
+# --- editors ---------------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+
+# --- source data too large for git ------------------------------------------
+*.pmtiles
+
+# --- caches and derived data ------------------------------------------------
+# Local settings, copied from openttdgen.template.yaml on the first run.
+openttdgen.yaml
+# Elevation tiles, downloaded once and reused.
+demcache/
+# Regions cut from the planet build, keyed by bounding box. Large.
+pmtilescache/
+# Rasterized masks; `openttdgen.cli masks` rebuilds them.
+masks/
+masks*/
+*.grid
+# Mask previews.
+*.pgm
+
+# Place and town lists; the `places` and `towns` commands rebuild them.
+places.json
+towns.json
+towns*.json
+
+# --- generated scenarios ----------------------------------------------------
+*.scn
+!templates/empty.scn
+!templates/empty4096.scn
+!templates/empty8192.scn
+!templates/snow4096.scn
+!templates/snow8192.scn
+!templates/snow16384.scn
+# Templates above are kept in git. scenarios/ builds on them and the tests
+# read templates/empty.scn.

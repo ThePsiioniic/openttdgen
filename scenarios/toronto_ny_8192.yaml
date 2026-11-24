@@ -1,0 +1,10 @@
+out: toronto_ny8192_v0.2.scn
+bbox: -84.44,35.71,-67.31,48.26
+template: templates/empty8192.scn
+min-population: 3500
+subplaces: all
+meters-per-level: 50
+roads: main
+diagonal: true
+clean-roads: 20
+name: "name:en"

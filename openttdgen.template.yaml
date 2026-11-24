@@ -1,0 +1,25 @@
+# openttdgen settings, one "key: value" per line. Every key is optional; unset
+# keys use the defaults in openttdgen/config.py. OPENTTDGEN_<KEY> overrides.
+# The first run copies this file to openttdgen.yaml; edit that copy.
+
+# pmtiles CLI: a full path. Empty: look for pmtiles on PATH.
+# https://github.com/protomaps/go-pmtiles/releases
+pmtiles:
+
+# Planet build: a URL, whose regions are extracted and cached (pin a dated
+# build to reproduce a map), or a local file, read directly. Empty: the latest
+# online build.
+source:
+
+# Scenario to patch; its map size sets the size of everything built.
+template: templates/empty4096.scn
+
+# Scenario with at least one town, cloned for fields this tool does not set.
+# Empty: the town record built into openttdgen/scenario/plant.py.
+reference:
+
+# Elevation tile cache, shared by every run.
+dem_cache: demcache
+
+# Regions extracted from a URL source, keyed by bbox and build. Large.
+pmtiles_cache: pmtilescache

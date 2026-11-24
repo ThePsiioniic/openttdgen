@@ -1,0 +1,15 @@
+out: scenarios/output/rhein_neckar_8192_2.scn
+bbox: 6.9587,47.5147,10.905,50.1207
+template: templates/empty8192.scn
+diagonal: true
+min-population: 3000
+subplaces: all
+density: 0.7
+population-shift: 7
+meters-per-level: 50
+roads: major
+clean-roads: 2
+name: name
+no-canals: true
+named-waterways: true
+erosion: 5

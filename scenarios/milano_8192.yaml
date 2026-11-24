@@ -1,0 +1,12 @@
+out: scenarios/output/milano_8192.scn
+bbox: 7.1647,43.8539,11.111,46.4599
+template: templates/empty8192.scn
+diagonal: true
+min-population: 2500
+subplaces: all
+density: 0.7
+population-shift: 7
+meters-per-level: 50
+roads: major
+clean-roads: 2
+name: name

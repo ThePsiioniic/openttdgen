@@ -1,0 +1,11 @@
+out: scenarios/output/los-angeles_rotated_8192.scn
+bbox: -120.2843,32.1522,-115.7899,35.8446
+template: templates/empty8192.scn
+min-population: 2500
+subplaces: all
+density: 0.85
+population-shift: 7
+meters-per-level: 50
+roads: major
+clean-roads: 3
+name: name

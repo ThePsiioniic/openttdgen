@@ -1,0 +1,13 @@
+out: scenarios/output/lisbon_4096.scn
+bbox: -10.0667,38.2432,-8.22,39.5516
+template: templates/empty8192.scn
+diagonal: true
+min-population: 1000
+subplaces: all
+meters-per-level: 50
+roads: major
+clean-roads: 12
+name: name
+no-canals: true
+named-waterways: true
+no-town-waterways: true
