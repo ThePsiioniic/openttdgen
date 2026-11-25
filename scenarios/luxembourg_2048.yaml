@@ -1,0 +1,13 @@
+out: scenarios/output/luxembourg_2048.scn
+bbox: 5.2968,49.2657,6.9145,50.2791
+template: templates/empty.scn
+min-population: 5000
+subplaces: none
+density: 0.75
+population-shift: 9
+meters-per-level: 50
+roads: major
+clean-roads: 5
+name: name
+latinize: true
+diagonal: true

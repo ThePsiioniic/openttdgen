@@ -38,6 +38,8 @@ TEMPLATES = ROOT / "templates"
 # Set by Nuitka. The build has no generate.py to run, only its own executable.
 COMPILED = "__compiled__" in globals()
 SCENARIOS = ROOT / "scenarios"
+# Where the page puts a scenario that names no output.
+OUTPUT = ROOT / "scenarios" / "output"
 PORT = 8765
 
 # Shown first, and written to a new file even at their defaults, like the
@@ -414,6 +416,32 @@ def start_job(runner: Runner, folder: Path, data: dict) -> dict:
     return runner.start(name, generate_command(path)).state(0)
 
 
+def output_paths(out_text) -> dict:
+    out = str(out_text or "").strip()
+    if not out:
+        return {"path": "", "folder": str(OUTPUT)}
+    path = Path(os.path.normpath(resolve(out)))
+    return {"path": str(path), "folder": str(path.parent)}
+
+
+def show_folder(folder: Path) -> None:
+    if sys.platform == "win32":
+        os.startfile(folder)
+    else:
+        subprocess.Popen(["open" if sys.platform == "darwin" else "xdg-open", str(folder)])
+
+
+def open_output_folder(data: dict) -> dict:
+    folder = Path(output_paths(data.get("out"))["folder"])
+    try:
+        # Not there before the first run.
+        folder.mkdir(parents=True, exist_ok=True)
+        show_folder(folder)
+    except OSError as exc:
+        raise ValueError("cannot open %s: %s" % (folder, exc.strerror or exc)) from None
+    return {"folder": str(folder)}
+
+
 def json_object(body: bytes) -> dict:
     data = json.loads(body or b"null")
     if not isinstance(data, dict):
@@ -463,6 +491,8 @@ class Handler(BaseHTTPRequestHandler):
             self.answer(lambda: {"scenarios": scenario_names(SCENARIOS)})
         elif url.path == "/api/scenario":
             self.answer(lambda: load_scenario(SCENARIOS, query.get("name", ""), form_options()))
+        elif url.path == "/api/output":
+            self.answer(lambda: output_paths(query.get("out")))
         elif url.path == "/api/job":
             self.answer(lambda: RUNNER.state(int(query.get("since", "0"))))
         else:
@@ -475,6 +505,7 @@ class Handler(BaseHTTPRequestHandler):
             "/api/scenario": lambda data: save_scenario(SCENARIOS, data, form_options()),
             "/api/generate": lambda data: start_job(RUNNER, SCENARIOS, data),
             "/api/job/cancel": lambda data: RUNNER.cancel(),
+            "/api/output/open": open_output_folder,
         }
         route = routes.get(urlsplit(self.path).path)
         if route is None:

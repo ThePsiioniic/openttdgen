@@ -1,6 +1,8 @@
 "use strict";
 
 const STORE = "openttdgen.gui";
+// Loaded on the first start, when nothing is stored yet.
+const FIRST_SCENARIO = "luxembourg_2048";
 const BBOX_DIGITS = 4;
 const PREVIEW_DELAY_MS = 80;
 const POLL_MS = 1000;
@@ -16,6 +18,7 @@ const els = {
   extra: $("extra"), save: $("save"), status: $("status"), yaml: $("yaml"),
   generate: $("generate"), job: $("job"), jobStatus: $("job-status"), cancel: $("cancel"),
   hideLog: $("hide-log"), log: $("log"), logLines: $("log-lines"), logPartial: $("log-partial"),
+  outPath: $("out-path"), openFolder: $("open-folder"),
 };
 
 // Where the key alone reads badly or clashes with the file name field.
@@ -42,6 +45,7 @@ let square = null;
 let drawStart = null;
 let timer = null;
 let request = 0;
+let outRequest = 0;
 // The scenario file the form came from; saving back to it needs no confirm.
 let loadedName = null;
 // Set once the output path is typed, so the file name stops filling it in.
@@ -266,9 +270,9 @@ function meters(value) {
 
 function load() {
   try {
-    return JSON.parse(localStorage.getItem(STORE)) || {};
+    return JSON.parse(localStorage.getItem(STORE));
   } catch {
-    return {};
+    return null;
   }
 }
 
@@ -344,6 +348,22 @@ function autoOut(name) {
   return name ? `scenarios/output/${name}.scn` : "";
 }
 
+// The full path of the output file, or of the default folder while it has none.
+async function showOutPath() {
+  const id = ++outRequest;
+  const data = await getJson("/api/output?" + new URLSearchParams({out: els.out.value}));
+  if (id === outRequest) {
+    els.outPath.textContent = data.error ? "" : data.path || data.folder;
+  }
+}
+
+async function openFolder() {
+  const data = await postJson("/api/output/open", {out: els.out.value});
+  if (data.error) {
+    showStatus(data.error, true);
+  }
+}
+
 function showStatus(text, isError = false) {
   els.status.textContent = text;
   els.status.classList.toggle("error", isError);
@@ -389,6 +409,7 @@ async function loadScenario(name) {
   els.name.value = data.name;
   els.out.value = data.out;
   outTouched = data.out !== autoOut(data.name);
+  showOutPath();
   els.diagonal.checked = data.diagonal;
   if (data.template) {
     selectTemplate(data.template, data.template_size);
@@ -411,6 +432,7 @@ function newScenario() {
   els.name.value = "";
   els.out.value = "";
   outTouched = false;
+  showOutPath();
   setOptionValues({});
   els.extra.value = "";
   save();
@@ -426,6 +448,7 @@ async function saveScenario(overwrite = false) {
   const name = els.name.value.trim();
   if (!els.out.value.trim()) {
     els.out.value = autoOut(name);
+    showOutPath();
   }
   const data = await postJson("/api/scenario", {
     name, out: els.out.value, bbox: els.bbox.value, template: els.template.value,
@@ -597,10 +620,16 @@ els.out.addEventListener("input", () => { outTouched = els.out.value.trim() !== 
 
 els.save.addEventListener("click", () => saveScenario());
 
+els.openFolder.addEventListener("click", openFolder);
+
 for (const type of ["input", "change"]) {
-  els.panel.addEventListener(type, () => {
+  els.panel.addEventListener(type, (event) => {
     clearSaved();
     save();
+    // Typing a file name fills in the output too.
+    if (event.target === els.name || event.target === els.out) {
+      showOutPath();
+    }
   });
 }
 
@@ -627,7 +656,8 @@ async function loadTemplates(wanted) {
 }
 
 async function init() {
-  const stored = load();
+  const first = load() === null;
+  const stored = load() || {};
   els.diagonal.checked = Boolean(stored.diagonal);
   loadedName = stored.scenario || null;
   await Promise.all([loadOptions(), loadTemplates(stored.template), loadScenarioList()]);
@@ -635,12 +665,17 @@ async function init() {
   els.name.value = stored.name || "";
   els.out.value = stored.out || "";
   outTouched = Boolean(stored.outTouched);
+  showOutPath();
   els.extra.value = stored.extra || "";
   // Unless a box was drawn while the lists loaded.
   const b = stored.bbox && parseBbox(stored.bbox);
   if (b && !bounds) {
     setBounds(b);
     map.fitBounds(b, {padding: [40, 40]});
+  }
+  if (first && !bounds && [...els.scenario.options].some((o) => o.value === FIRST_SCENARIO)) {
+    els.scenario.value = FIRST_SCENARIO;
+    await loadScenario(FIRST_SCENARIO);
   }
   // Inert until here, so nothing picked meanwhile is overwritten above.
   els.panel.inert = false;

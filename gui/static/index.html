@@ -30,6 +30,7 @@
   <input id="name" placeholder="for example zurich_4096" spellcheck="false" autocomplete="off">
   <label for="out">Output</label>
   <input id="out" placeholder="scenarios/output/NAME.scn" spellcheck="false" autocomplete="off">
+  <p id="out-path" class="hint"></p>
 
   <h2>Region</h2>
   <label for="bbox">Bounding box</label>
@@ -63,6 +64,10 @@
   </div>
   <p id="status" role="status"></p>
   <pre id="yaml" hidden></pre>
+  <div class="buttons">
+    <button id="open-folder" type="button"
+            title="Show the folder of the output file in the file manager">Open output folder</button>
+  </div>
 </aside>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>

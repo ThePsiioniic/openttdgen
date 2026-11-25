@@ -10,8 +10,16 @@ requirements:
   * Python >= 3.11 (no packages needed)
   * OpenTTD JGRPP >= 0.73.2
   * pmtiles https://github.com/protomaps/go-pmtiles/releases
+  * (optional) pmtiles planet file (~130 GB)
 
-Instructions:
+
+Instructions (GUI, Windows):
+
+1. Run start.bat, which will start a local web interface on http://127.0.0.1:8765/
+2. A web browser will open automatically
+
+
+Instructions (CLI):
 
 1. Install requirements. The first run copies `openttdgen.template.yaml` to `openttdgen.yaml`. There, set `pmtiles:` if the executable is not on PATH, and `source:` to use a local planet file instead of the online build
 2. Select a bounding box with your favorite online tool: format is `min_lon,min_lat,max_lon,max_lat`
@@ -69,8 +77,9 @@ create `.venv` on the first run. Both pass their arguments on to the server.
 
   * Draw a box on the map or paste a bbox, then drag its corners or center. The orange outline is the map that gets built, the shaded part is read but not used. With `diagonal` the outline becomes the diamond. `Fit to square` shrinks the box to the square the map is cut from
   * The panel shows the map size in tiles, meters per tile and the ground the map covers, for the selected template
-  * Load a file from `scenarios/`, change it and save it back, or save a new one. The options are the ones `generate` takes. Keys the form does not show can go under `Other keys`
+  * Load a file from `scenarios/`, change it and save it back, or save a new one. The options are the ones `generate` takes. Keys the form does not show can go under `Other keys`. The first start loads `luxembourg_2048`, later ones bring back what was open
   * `Save and generate` saves the file and runs `generate.py` on it, with the log under the map. `Cancel` stops it along with its worker processes
+  * The full path of the output file shows under `Output`. `Open output folder` at the bottom of the panel shows its folder in the file manager
 
 The server listens on 127.0.0.1:8765 only. `--port` picks another port,
 `--no-browser` skips opening a tab. It writes files and starts processes, so
@@ -107,6 +116,11 @@ keep it on localhost.
 Anything after `--` is passed to `plant-towns` and overrides what `generate`
 set, so `--house-bias` and friends work through `generate` too.
 
+## Known restrictions
+
+- bridges can currently not be places by the compiled binary, it only works with the MCP integration
+- place names for some languages like Arabic don't work currently, use `name:en` to fix most cities
+- 8K and 16K scenarios can be huge (>100MB), especially when opened and saved again by ingame scenario editor.
 
 ## Library
 
