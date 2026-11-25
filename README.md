@@ -120,7 +120,11 @@ set, so `--house-bias` and friends work through `generate` too.
 
 - bridges can currently not be places by the compiled binary, it only works with the MCP integration
 - place names for some languages like Arabic don't work currently, use `name:en` to fix most cities
-- 8K and 16K scenarios can be huge (>100MB), especially when opened and saved again by ingame scenario editor.
+- 8K and 16K scenarios can be huge (>100MB), especially when opened and saved again by ingame scenario editor. To re-compress it then use (slow!):
+
+````commandline
+openttdgen.exe roundtrip IN.scn OUT.scn --compression lzma --compression-level max
+````
 
 ## Library
 

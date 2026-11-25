@@ -263,6 +263,25 @@ def test_start_job_asks_before_replacing_the_output(tmp_path: Path, monkeypatch)
         server.start_job(runner, tmp_path, {"name": "missing"})
 
 
+def test_output_paths_are_absolute() -> None:
+    made = server.output_paths("scenarios/output/../made/x.scn")
+    assert made == {"path": str(server.ROOT / "scenarios" / "made" / "x.scn"),
+                    "folder": str(server.ROOT / "scenarios" / "made")}
+    assert server.output_paths(" ") == {"path": "", "folder": str(server.OUTPUT)}
+
+
+def test_open_output_folder_makes_and_shows_it(tmp_path: Path, monkeypatch) -> None:
+    shown = []
+    monkeypatch.setattr(server, "show_folder", shown.append)
+    folder = tmp_path / "made"
+    assert server.open_output_folder({"out": str(folder / "x.scn")}) == {"folder": str(folder)}
+    assert folder.is_dir() and shown == [folder]
+    (tmp_path / "file").write_bytes(b"")
+    with pytest.raises(ValueError, match="cannot open"):
+        server.open_output_folder({"out": str(tmp_path / "file" / "x.scn")})
+    assert shown == [folder]
+
+
 @pytest.fixture
 def base_url():
     httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
