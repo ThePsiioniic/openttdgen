@@ -4,6 +4,8 @@ Turn a real-world bounding box into an OpenTTD scenario: terrain, towns, roads,
 houses, water and trees, built from OpenStreetMap data and public elevation
 tiles.
 
+![The web GUI with the Luxembourg scenario loaded](screenshot.jpg)
+
 ## Quick start
 
 requirements:

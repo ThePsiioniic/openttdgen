@@ -32,7 +32,8 @@
   <input id="out" placeholder="scenarios/output/NAME.scn" spellcheck="false" autocomplete="off">
   <p id="out-path" class="hint"></p>
 
-  <h2>Region</h2>
+  <details class="section">
+  <summary>Region</summary>
   <label for="bbox">Bounding box</label>
   <input id="bbox" placeholder="min_lon,min_lat,max_lon,max_lat" spellcheck="false" autocomplete="off">
   <div class="buttons">
@@ -46,9 +47,11 @@
   <label class="check"><input id="diagonal" type="checkbox"> Diagonal, north up</label>
 
   <dl id="readout"></dl>
+  </details>
   <p id="error" role="alert"></p>
 
-  <h2>Options</h2>
+  <details class="section">
+  <summary>Options</summary>
   <div id="common" class="options"></div>
   <details>
     <summary>More options</summary>
@@ -56,6 +59,7 @@
   </details>
   <label for="extra">Other keys</label>
   <textarea id="extra" rows="2" placeholder="key: value, one per line" spellcheck="false"></textarea>
+  </details>
 
   <div class="buttons actions">
     <button id="save" type="button">Save</button>
