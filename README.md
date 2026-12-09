@@ -78,6 +78,7 @@ from the internet.
 create `.venv` on the first run. Both pass their arguments on to the server.
 
   * Draw a box on the map or paste a bbox, then drag its corners or center. The orange outline is the map that gets built, the shaded part is read but not used. With `diagonal` the outline becomes the diamond. `Fit to square` shrinks the box to the square the map is cut from
+  * `Railways` in the corner of the map draws the tracks and stations of OpenRailwayMap over it
   * The panel shows the map size in tiles, meters per tile and the ground the map covers, for the selected template
   * Load a file from `scenarios/`, change it and save it back, or save a new one. The options are the ones `generate` takes. Keys the form does not show can go under `Other keys`. The first start loads `luxembourg_2048`, later ones bring back what was open
   * `Save and generate` saves the file and runs `generate.py` on it, with the log under the map. `Cancel` stops it along with its worker processes

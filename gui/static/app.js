@@ -35,6 +35,19 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
 }).addTo(map);
 
+// Transparent tiles with tracks and stations only, drawn over the map.
+const railways = L.tileLayer("https://{s}.tiles.openrailwaymap.org/standard/{z}/{x}/{y}.png", {
+  maxZoom: 19,
+  attribution: 'Railways: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, '
+    + 'style <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC-BY-SA 2.0</a> '
+    + '<a href="https://www.openrailwaymap.org/">OpenRailwayMap</a>',
+});
+L.control.layers(null, {"Railways": railways}, {collapsed: false}).addTo(map);
+if ((load() || {}).railways) {
+  railways.addTo(map);
+}
+map.on("overlayadd overlayremove", save);
+
 const overlay = L.layerGroup().addTo(map);
 const box = L.rectangle([[0, 0], [1, 1]], {color: "#1d1d1f", weight: 1, fill: false, interactive: false});
 const corners = [0, 1, 2, 3].map(() => handle("handle"));
@@ -282,7 +295,7 @@ function save() {
     localStorage.setItem(STORE, JSON.stringify({
       bbox: els.bbox.value, diagonal: els.diagonal.checked, template: els.template.value,
       scenario: loadedName, name: els.name.value, out: els.out.value, outTouched,
-      options: optionValues(), extra: els.extra.value,
+      options: optionValues(), extra: els.extra.value, railways: map.hasLayer(railways),
     }));
   } catch {
     // Private windows may refuse storage; the page works without it.

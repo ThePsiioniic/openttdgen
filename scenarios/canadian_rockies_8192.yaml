@@ -1,0 +1,11 @@
+out: scenarios/output/canadian_rockies_8192.scn
+bbox: -124.3721,47.0598,-112.2803,54.7119
+template: templates/empty8192.scn
+min-population: 0
+subplaces: none
+density: 1
+population-shift: 2.6
+meters-per-level: 50
+roads: all
+clean-roads: 2
+name: name
